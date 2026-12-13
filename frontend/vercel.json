@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/uploads/:path*", "destination": "https://acquired-verification-points-reform.trycloudflare.com/uploads/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

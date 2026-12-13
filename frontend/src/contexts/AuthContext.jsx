@@ -1,6 +1,8 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 
+axios.defaults.baseURL = (import.meta.env.VITE_API_URL || '').replace(/\/api\/?$/, '');
+
 const AuthContext = createContext();
 
 export const useAuth = () => {
