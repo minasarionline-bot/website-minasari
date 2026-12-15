@@ -1,7 +1,8 @@
 const mysql = require('mysql2');
 require('dotenv').config();
 
-// Konfigurasi pool connection MySQL
+const useSSL = (process.env.DB_HOST || 'localhost') !== 'localhost';
+
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
   port: process.env.DB_PORT || 3306,
@@ -12,19 +13,19 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   enableKeepAlive: true,
-  keepAliveInitialDelay: 0
+  keepAliveInitialDelay: 0,
+  ssl: useSSL
+    ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
+    : undefined
 });
 
-// Promise wrapper untuk async/await
 const promisePool = pool.promise();
 
-// Test koneksi
 pool.getConnection((err, connection) => {
   if (err) {
     console.error('❌ Database connection failed:', err.message);
     process.exit(1);
   }
-  
   console.log('✅ Database connected successfully');
   connection.release();
 });

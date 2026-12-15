@@ -33,7 +33,7 @@ const BANK_ACCOUNTS = [
     id: 'bca',
     bank: 'Bank BCA',
     code: '014',
-    accountNumber: '1234567890',
+    accountNumber: '0462749447',
     accountName: 'Pokdakan Mina Sari',
     badge: 'Rekening Resmi',
     color: 'from-blue-600 to-blue-800'

@@ -30,8 +30,22 @@ app.use(helmet({
 }));
 
 // CORS configuration
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://website-minasari.vercel.app',
+  ...(process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.replace(/[\[\]'"]/g, '').split(',').map(s => s.trim()).filter(Boolean)
+    : [])
+];
+
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || ['http://localhost:3000', 'https://website-minasari.vercel.app'],
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
 }));
 
@@ -93,7 +107,7 @@ app.listen(PORT, () => {
   console.log(`
 ╔════════════════════════════════════════════════╗
 ║   Pokdakan Mina Sari API Server                ║
-║   Environment: ${process.env.NODE_ENV || 'development'.padEnd(28)}║
+║   Environment: ${(process.env.NODE_ENV || 'development').padEnd(28)}║
 ║   Port: ${PORT.toString().padEnd(38)}║
 ║   URL: http://localhost:${PORT.toString().padEnd(23)}║
 ╚════════════════════════════════════════════════╝
